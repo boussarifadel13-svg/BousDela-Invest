@@ -29,6 +29,8 @@
     <a href="index.html" class="brand">
         <img
             src="image/logo.png"
+            data-logo-light="image/logo.png"
+            data-logo-dark="image/logo-white.png"
             alt="BOUSDELA INVESTMENT"
             class="brand-logo"
         >
@@ -46,10 +48,56 @@
         </ul>
     </nav>
 
-    <div class="nav-buttons">
-        <a href="connexion.html">Connexion</a>
-        <a href="inscription.html" class="btn">Créer un compte</a>
+   <div class="nav-buttons">
+
+    <!-- CHANGEMENT DE THÈME -->
+    <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Activer le mode clair"
+        title="Changer de thème"
+    >
+        ☀️
+    </button>
+
+    <!-- NOTIFICATIONS -->
+    <div class="notification-container">
+
+        <button
+            type="button"
+            id="notifications-toggle"
+            class="notification-toggle"
+            aria-label="Voir les notifications"
+            title="Notifications"
+        >
+            🔔
+            <span id="notification-count" class="notification-count" hidden>
+                0
+            </span>
+        </button>
+
+        <!-- PANNEAU DES NOTIFICATIONS -->
+        <div id="notifications-panel" class="notifications-panel" hidden>
+
+            <div class="notifications-header">
+                <h3>Notifications</h3>
+            </div>
+
+            <div id="notifications-list">
+                <p class="notifications-empty">
+                    Chargement des notifications...
+                </p>
+            </div>
+
+        </div>
+
     </div>
+
+    <a href="connexion.html">Connexion</a>
+    <a href="inscription.html" class="btn">Créer un compte</a>
+
+</div>
 
 </header>
 

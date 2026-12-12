@@ -1518,3 +1518,264 @@ footer {
     color: #cccccc;
     line-height: 1.6;
 }
+
+/* BOUTON DE CHANGEMENT DE THÈME */
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-size: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary);
+    transform: rotate(15deg);
+}
+/* ========================================
+   MODE CLAIR
+======================================== */
+
+:root[data-theme="light"] {
+    --bg-main: #f4f7fb;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-hover: #e9eef5;
+
+    --primary: #15966e;
+    --primary-dark: #117a5b;
+    --primary-light: #20b486;
+
+    --text-main: #172033;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+
+    --border: #dce3ec;
+
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+/* ========================================
+   BOUSDELA INVEST - MODE CLAIR
+======================================== */
+
+:root[data-theme="light"] body {
+    background: #ffffff;
+    color: #172033;
+}
+
+/* Fond de la bannière principale */
+:root[data-theme="light"] .hero {
+    background: #ffffff !important;
+}
+
+/* Textes de la bannière */
+:root[data-theme="light"] .hero h1 {
+    color: #172033;
+}
+
+:root[data-theme="light"] .hero p {
+    color: #475569;
+}
+
+:root[data-theme="light"] .hero-label {
+    color: #15966e;
+}
+
+/* Section des catégories */
+:root[data-theme="light"] .market-categories {
+    background: #ffffff !important;
+    color: #172033;
+}
+
+:root[data-theme="light"] .market-categories h2,
+:root[data-theme="light"] .market-categories h3 {
+    color: #172033;
+}
+
+:root[data-theme="light"] .market-categories p {
+    color: #475569;
+}
+
+/* Navigation */
+:root[data-theme="light"] .navbar,
+:root[data-theme="light"] footer {
+    background: #ffffff;
+}
+
+/* On conserve les boutons verts */
+:root[data-theme="light"] .btn {
+    background-color: #15966e;
+    color: #ffffff;
+}
+
+:root[data-theme="light"] .btn:hover {
+    background-color: #117a5b;
+    color: #ffffff;
+}
+/* MODE CLAIR : TEXTES BLANCS DANS LES BLOCS */
+:root[data-theme="light"] .market-categories article {
+    background: #102820 !important;
+}
+
+:root[data-theme="light"] .market-categories article h3 {
+    color: #ffffff !important;
+}
+
+:root[data-theme="light"] .market-categories article p {
+    color: #ffffff !important;
+}
+/* CARTES DES MARCHÉS - MODE CLAIR */
+
+:root[data-theme="light"] .market-categories article {
+    background: #15966e !important;
+    border: 1px solid #15966e;
+    border-radius: 12px;
+}
+
+/* Titres blancs */
+:root[data-theme="light"] .market-categories article h3 {
+    color: #ffffff !important;
+}
+
+/* Descriptions blanches */
+:root[data-theme="light"] .market-categories article p {
+    color: #ffffff !important;
+}
+
+/* Survol */
+:root[data-theme="light"] .market-categories article:hover {
+    background: #117a5b !important;
+    border-color: #117a5b;
+}/* CARTES DES MARCHÉS - MODE CLAIR */
+
+:root[data-theme="light"] .market-categories .market-category {
+    background-color: #15966e !important;
+    border: 1px solid #15966e !important;
+    color: #ffffff !important;
+}
+
+:root[data-theme="light"] .market-categories .market-category h3 {
+    color: #ffffff !important;
+}
+
+:root[data-theme="light"] .market-categories .market-category p {
+    color: #ffffff !important;
+}
+
+:root[data-theme="light"] .market-categories .market-category:hover {
+    background-color: #117a5b !important;
+    border-color: #117a5b !important;
+}
+/* NOTIFICATIONS - MODE SOMBRE */
+
+:root[data-theme="dark"] .notification-toggle {
+    background: transparent !important;
+    border: 1px solid var(--border);
+    color: #ffffff;
+    box-shadow: none;
+}
+
+:root[data-theme="dark"] .notification-container {
+    background: transparent !important;
+}
+
+:root[data-theme="dark"] .notification-count {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.notification-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    position: relative;
+}
+/* PANNEAU DES NOTIFICATIONS */
+
+.notification-container {
+    position: relative;
+}
+
+.notifications-panel {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 340px;
+    max-height: 420px;
+    overflow-y: auto;
+    background: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    z-index: 9999;
+}
+
+.notifications-header {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.notifications-header h3 {
+    margin: 0;
+}
+
+.notification-item {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.notification-item:hover {
+    background: var(--bg-hover);
+}
+
+.notification-item.unread {
+    border-left: 4px solid var(--primary);
+}
+
+.notification-item h4 {
+    margin: 0 0 6px;
+    color: var(--text-main);
+}
+
+.notification-item p {
+    margin: 0 0 6px;
+    color: var(--text-secondary);
+}
+
+.notification-item small {
+    color: var(--text-muted);
+}
+
+.notifications-empty {
+    padding: 15px;
+}
+
+.notification-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ef4444;
+    color: white;
+    border-radius: 50%;
+    min-width: 18px;
+    height: 18px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

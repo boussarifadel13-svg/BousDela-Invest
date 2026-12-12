@@ -83,6 +83,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     protegerAdministration();
     chargerUtilisateursAdministration();
     initialiserApercuImage();
+    initialiserTheme();
 });
 
 /* =====================================================
@@ -142,7 +143,7 @@ async function initialiserArticle() {
 
     const { data: article, error } = await supabaseClient
         .from("articles")
-        .select("id, title, summary, content, image_url, source_url, category_id, published_at, created_at")
+        .select("id, title, summary, content, image_url, source_url, category_id, author_name, market_impact, key_points, published_at, created_at")
         .eq("id", id)
         .eq("status", "published")
         .single();
@@ -160,14 +161,23 @@ async function initialiserArticle() {
         .single();
 
     const titre = bloc.querySelector(".article-header h1");
+    const auteur = document.getElementById("article-author-display");
     const categorieElement = bloc.querySelector(".article-category");
     const date = bloc.querySelector(".article-header time");
     const resume = bloc.querySelector(".article-summary p");
     const corps = bloc.querySelector(".article-body");
+    const influence = document.getElementById("article-market-impact-display");
+const sectionPoints = document.getElementById("article-key-points-section");
+const listePoints = document.getElementById("article-key-points-display");
     const image = bloc.querySelector(".article-cover");
     const sources = bloc.querySelector(".article-sources ul");
 
     if (titre) titre.textContent = article.title;
+    if (auteur) {
+    auteur.textContent = article.author_name
+        ? "Par " + article.author_name
+        : "Par la rédaction BOUSDELA INVEST";
+}
     if (categorieElement) categorieElement.textContent = categorie?.name || "Actualité";
 
     if (date) {
@@ -179,6 +189,11 @@ async function initialiserArticle() {
     resume.textContent = article.summary || "Aucun résumé disponible.";
 }
 
+// Afficher l'influence potentielle sur le marché
+if (influence) {
+    influence.textContent = article.market_impact || "";
+    influence.parentElement.hidden = !article.market_impact;
+}
 if (corps) {
     corps.innerHTML = "";
 
@@ -207,6 +222,22 @@ if (corps) {
             element.appendChild(lien);
             sources.appendChild(element);
         }
+    }
+}
+// Afficher les points clés
+if (sectionPoints && listePoints) {
+    listePoints.innerHTML = "";
+
+    if (Array.isArray(article.key_points) && article.key_points.length > 0) {
+        article.key_points.forEach(point => {
+            const li = document.createElement("li");
+            li.textContent = point;
+            listePoints.appendChild(li);
+        });
+
+        sectionPoints.hidden = false;
+    } else {
+        sectionPoints.hidden = true;
     }
 }
 /* =====================================================
@@ -450,6 +481,16 @@ async function initialiserAdministration() {
         const categorie = document.getElementById("article-category").value;
         const resume = document.getElementById("article-summary").value.trim();
         const contenu = document.getElementById("article-content").value.trim();
+        const influence = document.getElementById("article-market-impact").value.trim();
+
+const listeTexte = document.getElementById("article-key-points").value.trim();
+
+const pointsCles = listeTexte
+    ? listeTexte.split("\n").map(point => point.trim()).filter(Boolean)
+    : [];
+
+         const champAuteur = document.getElementById("article-author");
+const nomAuteur = champAuteur ? champAuteur.value.trim() : "";
 
         const champSource = document.getElementById("article-source");
         const source = champSource ? champSource.value.trim() : "";
@@ -553,15 +594,19 @@ async function initialiserAdministration() {
             }
 
             // Préparer les données de l'article.
-            const donneesArticle = {
-                title: titre,
-                slug: slug + "-" + Date.now(),
-                summary: resume,
-                content: contenu,
-                image_url: imageUrl,
-                source_url: source || null,
-                category_id: categorieData.id
-            };
+             const donneesArticle = {
+    title: titre,
+    slug: slug + "-" + Date.now(),
+    summary: resume,
+    content: contenu,
+    image_url: imageUrl,
+    source_url: source || null,
+    category_id: categorieData.id,
+    author_name: nomAuteur || null,
+    market_impact: influence || null,
+    key_points: pointsCles.length > 0 ? pointsCles : null
+};
+   
 
             if (articleEnCoursDeModification) {
                 // MODIFIER un article existant.
@@ -1481,4 +1526,173 @@ async function chargerUtilisateursAdministration() {
             </tr>
         `;
     }
+}
+
+// ========================================
+// GESTION DU THÈME CLAIR / SOMBRE
+// ========================================
+
+function initialiserTheme() {
+    const bouton = document.getElementById("theme-toggle");
+
+    if (!bouton) return;
+
+    const logos = document.querySelectorAll("[data-logo-light][data-logo-dark]");
+
+    function appliquerTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+
+        localStorage.setItem("bousdela_theme", theme);
+
+        bouton.textContent = theme === "dark" ? "☀️" : "🌙";
+
+        bouton.setAttribute(
+            "aria-label",
+            theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre"
+        );
+
+        logos.forEach(logo => {
+            logo.src = theme === "dark"
+                ? logo.dataset.logoDark
+                : logo.dataset.logoLight;
+        });
+    }
+
+    const themeEnregistre = localStorage.getItem("bousdela_theme") || "dark";
+
+    appliquerTheme(themeEnregistre);
+
+    bouton.addEventListener("click", () => {
+        const themeActuel = document.documentElement.getAttribute("data-theme");
+        appliquerTheme(themeActuel === "dark" ? "light" : "dark");
+    });
+}
+// =============================================
+//  NOTIFICATIONS SUPABASE - BOUSDELA INVEST
+// =============================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    initialiserNotifications();
+
+});
+
+async function initialiserNotifications() {
+
+    const bouton = document.getElementById("notifications-toggle");
+    const panneau = document.getElementById("notifications-panel");
+    const liste = document.getElementById("notifications-list");
+    const compteur = document.getElementById("notification-count");
+
+    if (!bouton || !panneau || !liste || !compteur) return;
+
+    if (typeof supabaseClient === "undefined") {
+        console.error("Client Supabase introuvable.");
+        return;
+    }
+
+    // Vérifier l'utilisateur connecté
+    const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+        liste.textContent = "Connectez-vous pour consulter vos notifications.";
+        bouton.addEventListener("click", function () {
+            window.location.href = "connexion.html";
+        });
+        return;
+    }
+
+    // Charger les notifications
+    async function chargerNotifications() {
+
+        const { data, error } = await supabaseClient
+            .from("notifications")
+            .select("id, title, message, link, is_read, created_at")
+            .eq("user_id", user.id)
+            .order("created_at", { ascending: false })
+            .limit(20);
+
+        if (error) {
+            console.error("Erreur notifications :", error.message);
+            liste.textContent = "Impossible de charger les notifications.";
+            return;
+        }
+
+        const nonLues = data.filter(n => !n.is_read).length;
+
+        compteur.textContent = nonLues;
+        compteur.hidden = nonLues === 0;
+
+        liste.replaceChildren();
+
+        if (data.length === 0) {
+            liste.textContent = "Aucune notification pour le moment.";
+            return;
+        }
+
+        data.forEach(function (notification) {
+
+            const element = document.createElement("div");
+            element.className = "notification-item";
+
+            if (!notification.is_read) {
+                element.classList.add("unread");
+            }
+
+            const titre = document.createElement("h4");
+            titre.textContent = notification.title;
+
+            const message = document.createElement("p");
+            message.textContent = notification.message || "";
+
+            const date = document.createElement("small");
+            date.textContent = new Date(
+                notification.created_at
+            ).toLocaleString("fr-FR");
+
+            element.append(titre, message, date);
+
+            element.addEventListener("click", async function () {
+
+                if (!notification.is_read) {
+
+                    const { error } = await supabaseClient
+                        .from("notifications")
+                        .update({ is_read: true })
+                        .eq("id", notification.id)
+                        .eq("user_id", user.id);
+
+                    if (error) {
+                        console.error(error.message);
+                        return;
+                    }
+                }
+
+                if (notification.link) {
+                    window.location.href = notification.link;
+                } else {
+                    chargerNotifications();
+                }
+
+            });
+
+            liste.appendChild(element);
+
+        });
+
+    }
+
+    // Ouvrir et fermer le panneau
+    bouton.addEventListener("click", function () {
+        panneau.hidden = !panneau.hidden;
+
+        if (!panneau.hidden) {
+            chargerNotifications();
+        }
+    });
+
+    // Chargement initial
+    await chargerNotifications();
+
 }

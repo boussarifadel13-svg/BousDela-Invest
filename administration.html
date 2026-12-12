@@ -16,23 +16,48 @@
 <body>
 
     <!-- EN-TÊTE ADMINISTRATION -->
-    <header class="admin-header">
+  <header class="navbar">
 
-        <a href="index.html" class="brand">
-            <img
-                src="image/logo.png"
-                alt="BOUSDELA INVESTMENT"
-                class="brand-logo"
-            >
-        </a>
+    <a href="index.html" class="brand">
+        <img
+            src="image/logo.png"
+            data-logo-light="image/logo.png"
+            data-logo-dark="image/logo-white.png"
+            alt="BOUSDELA INVESTMENT"
+            class="brand-logo"
+        >
+    </a>
 
-        <div class="nav-buttons">
-            <a href="index.html">Voir le site</a>
-            <a href="profil.html" class="btn">Mon profil</a>
-        </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="actualites.html?categorie=forex">Forex</a></li>
+            <li><a href="actualites.html?categorie=crypto">Crypto</a></li>
+            <li><a href="actualites.html?categorie=actions">Actions</a></li>
+            <li><a href="actualites.html?categorie=matieres-premieres">Matières premières</a></li>
+            <li><a href="actualites.html?categorie=macroeconomie">Macroéconomie</a></li>
+        </ul>
+    </nav>
 
-    </header>
+    <div class="nav-buttons">
 
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Activer le mode clair"
+            title="Changer de thème"
+        >
+            ☀️
+        </button>
+
+        <a href="connexion.html">Connexion</a>
+        <a href="inscription.html" class="btn">Créer un compte</a>
+
+    </div>
+
+</header>
 
     <!-- TABLEAU DE BORD -->
     <main class="dashboard" id="administration-protegee" hidden>
@@ -250,7 +275,7 @@
                         ></textarea>
 
                     </div>
-                        
+                     
                          
                     <div class="form-group">
 
@@ -268,7 +293,30 @@
 
                     </div>
 
+                      <div class="form-group">
+    <label for="article-market-impact">
+        Influence potentielle sur le marché
+    </label>
+    <textarea
+        id="article-market-impact"
+        name="market_impact"
+        rows="5"
+        placeholder="Expliquez les conséquences potentielles de cette actualité sur les marchés..."
+    ></textarea>
+</div>
 
+<div class="form-group">
+    <label for="article-key-points">
+        Liste des points clés (facultatif)
+    </label>
+    <textarea
+        id="article-key-points"
+        name="key_points"
+        rows="5"
+        placeholder="Un point par ligne..."
+    ></textarea>
+    <small>Chaque ligne sera affichée comme un élément de liste.</small>
+</div> 
                     <div class="form-group">
 
                         <label for="article-source">
@@ -283,6 +331,19 @@
                         >
 
                     </div>
+
+                     <div class="form-group">
+    <label for="article-author">Nom de l'auteur</label>
+    <input
+        type="text"
+        id="article-author"
+        name="author_name"
+        placeholder="Ex : BOUSDELA INVEST"
+        maxlength="100"
+    >
+</div> 
+
+
 
 
                     <button type="submit" class="btn">

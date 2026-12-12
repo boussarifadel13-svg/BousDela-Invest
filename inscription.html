@@ -18,20 +18,48 @@
 
 
 <body>
+<header class="navbar">
 
-    <header class="auth-header">
+    <a href="index.html" class="brand">
+        <img
+            src="image/logo.png"
+            data-logo-light="image/logo.png"
+            data-logo-dark="image/logo-white.png"
+            alt="BOUSDELA INVESTMENT"
+            class="brand-logo"
+        >
+    </a>
 
-        <a href="index.html" class="brand">
-            <img src="image/logo.png"
-                 alt="BOUSDELA INVESTMENT"
-                 class="brand-logo">
-        </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="actualites.html?categorie=forex">Forex</a></li>
+            <li><a href="actualites.html?categorie=crypto">Crypto</a></li>
+            <li><a href="actualites.html?categorie=actions">Actions</a></li>
+            <li><a href="actualites.html?categorie=matieres-premieres">Matières premières</a></li>
+            <li><a href="actualites.html?categorie=macroeconomie">Macroéconomie</a></li>
+        </ul>
+    </nav>
 
-        <a href="index.html" class="btn btn-outline">
-            Retour à l'accueil
-        </a>
+    <div class="nav-buttons">
 
-    </header>
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Activer le mode clair"
+            title="Changer de thème"
+        >
+            ☀️
+        </button>
+
+        <a href="connexion.html">Connexion</a>
+        <a href="inscription.html" class="btn">Créer un compte</a>
+
+    </div>
+
+</header>
 
     <main class="auth-main">
 

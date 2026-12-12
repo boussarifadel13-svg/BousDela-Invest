@@ -28,32 +28,46 @@
     <!-- EN-TÊTE -->
     <header class="navbar">
 
-        <a href="index.html" class="brand">
-            <img
-                src="image/logo.png"
-                alt="BOUSDELA INVESTMENT"
-                class="brand-logo"
-            >
-        </a>
+    <a href="index.html" class="brand">
+        <img
+            src="image/logo.png"
+            data-logo-light="image/logo.png"
+            data-logo-dark="image/logo-white.png"
+            alt="BOUSDELA INVESTMENT"
+            class="brand-logo"
+        >
+    </a>
 
-        <nav>
-            <ul>
-                <li><a href="index.html">Accueil</a></li>
-                <li><a href="actualites.html">Actualités</a></li>
-                <li><a href="actualites.html?categorie=forex">Forex</a></li>
-                <li><a href="actualites.html?categorie=crypto">Crypto</a></li>
-                <li><a href="actualites.html?categorie=actions">Actions</a></li>
-                <li><a href="actualites.html?categorie=matieres-premieres">Matières premières</a></li>
-                <li><a href="actualites.html?categorie=macroeconomie">Macroéconomie</a></li>
-            </ul>
-        </nav>
+    <nav>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="actualites.html?categorie=forex">Forex</a></li>
+            <li><a href="actualites.html?categorie=crypto">Crypto</a></li>
+            <li><a href="actualites.html?categorie=actions">Actions</a></li>
+            <li><a href="actualites.html?categorie=matieres-premieres">Matières premières</a></li>
+            <li><a href="actualites.html?categorie=macroeconomie">Macroéconomie</a></li>
+        </ul>
+    </nav>
 
-        <div class="nav-buttons">
-            <a href="connexion.html">Connexion</a>
-            <a href="inscription.html" class="btn">Créer un compte</a>
-        </div>
+    <div class="nav-buttons">
 
-    </header>
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Activer le mode clair"
+            title="Changer de thème"
+        >
+            ☀️
+        </button>
+
+        <a href="connexion.html">Connexion</a>
+        <a href="inscription.html" class="btn">Créer un compte</a>
+
+    </div>
+
+</header>
 
 
     <!-- CONTENU DE L'ARTICLE -->
@@ -76,9 +90,7 @@
                     <time datetime="2026-11-12">12 novembre 2026</time>
                 </p>
 
-                <p>
-                    Par la rédaction BOUSDELA INVEST
-                </p>
+                <p id="article-author-display"></p>
 
             </div>
 
@@ -112,7 +124,15 @@
 
             </section>
 
+               <section class="article-market-impact">
+    <h2>📊 Influence potentielle sur le marché</h2>
+    <p id="article-market-impact-display"></p>
+</section>
 
+<section class="article-key-points" id="article-key-points-section" hidden>
+    <h2>📌 Points clés à retenir</h2>
+    <ul id="article-key-points-display"></ul>
+</section>
             <!-- DÉVELOPPEMENT -->
             <section class="article-body">
 
