@@ -1809,3 +1809,35 @@ footer {
     width: 22px;
     height: 22px;
 }
+/* RESPONSIVE - PANNEAU NOTIFICATIONS */
+@media (max-width: 650px) {
+
+    .notifications-panel {
+        position: fixed;
+        top: 85px;
+        right: 10px;
+        left: auto;
+
+        width: min(360px, calc(100vw - 20px));
+        max-height: calc(100dvh - 105px);
+
+        overflow-y: auto;
+        overflow-x: hidden;
+        z-index: 99999;
+    }
+
+    .notification-item {
+        padding: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .notification-item h4 {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    .notification-item p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+}
