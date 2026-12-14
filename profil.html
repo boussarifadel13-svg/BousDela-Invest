@@ -55,9 +55,38 @@
             ☀️
         </button>
 
-        <a href="connexion.html">Connexion</a>
-        <a href="inscription.html" class="btn">Créer un compte</a>
+       <!-- NOTIFICATIONS -->
+    <div class="notification-container">
 
+        <button
+            type="button"
+            id="notifications-toggle"
+            class="notification-toggle"
+            aria-label="Voir les notifications"
+            title="Notifications"
+        >
+            🔔
+            <span id="notification-count" class="notification-count" hidden>
+                0
+            </span>
+        </button>
+
+        <!-- PANNEAU DES NOTIFICATIONS -->
+        <div id="notifications-panel" class="notifications-panel" hidden>
+
+            <div class="notifications-header">
+                <h3>Notifications</h3>
+            </div>
+
+            <div id="notifications-list">
+                <p class="notifications-empty">
+                    Chargement des notifications...
+                </p>
+            </div>
+
+        </div>
+
+    </div>
     </div>
 
 </header>

@@ -188,6 +188,22 @@ const listePoints = document.getElementById("article-key-points-display");
       if (resume) {
     resume.textContent = article.summary || "Aucun résumé disponible.";
 }
+// Afficher les points clés
+if (sectionPoints && listePoints) {
+    listePoints.innerHTML = "";
+
+    if (Array.isArray(article.key_points) && article.key_points.length > 0) {
+        article.key_points.forEach(point => {
+            const li = document.createElement("li");
+            li.textContent = point;
+            listePoints.appendChild(li);
+        });
+
+        sectionPoints.hidden = false;
+    } else {
+        sectionPoints.hidden = true;
+    }
+}
 
 // Afficher l'influence potentielle sur le marché
 if (influence) {
@@ -224,22 +240,7 @@ if (corps) {
         }
     }
 }
-// Afficher les points clés
-if (sectionPoints && listePoints) {
-    listePoints.innerHTML = "";
 
-    if (Array.isArray(article.key_points) && article.key_points.length > 0) {
-        article.key_points.forEach(point => {
-            const li = document.createElement("li");
-            li.textContent = point;
-            listePoints.appendChild(li);
-        });
-
-        sectionPoints.hidden = false;
-    } else {
-        sectionPoints.hidden = true;
-    }
-}
 /* =====================================================
    5. AFFICHER LES ARTICLES PUBLIÉS
 ===================================================== */

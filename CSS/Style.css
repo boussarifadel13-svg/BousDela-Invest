@@ -1779,3 +1779,33 @@ footer {
     align-items: center;
     justify-content: center;
 }
+/* ICÔNE PROFIL */
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--border-color, #d1d5db);
+    border-radius: 50%;
+
+    color: var(--text-color, #333);
+    text-decoration: none;
+
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.profile-icon:hover {
+    background: #16a085;
+    color: white;
+    border-color: #16a085;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(22, 160, 133, 0.25);
+}
+
+.profile-icon svg {
+    width: 22px;
+    height: 22px;
+}
