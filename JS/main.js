@@ -1609,7 +1609,7 @@ async function initialiserNotifications() {
 
         const { data, error } = await supabaseClient
             .from("notifications")
-            .select("id, title, message, link, is_read, created_at")
+            .select("id, article_id, title, message, link, is_read, created_at")
             .eq("user_id", user.id)
             .order("created_at", { ascending: false })
             .limit(20);
@@ -1670,11 +1670,17 @@ async function initialiserNotifications() {
                     }
                 }
 
-                if (notification.link) {
-                    window.location.href = notification.link;
-                } else {
-                    chargerNotifications();
-                }
+               const destination = notification.article_id
+    ? `article.html?id=${encodeURIComponent(notification.article_id)}`
+    : notification.link;
+
+if (destination) {
+    window.location.href = destination;
+} else {
+    console.error("Aucun lien ni identifiant d'article pour cette notification.");
+    chargerNotifications();
+}
+
 
             });
 
