@@ -84,6 +84,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     chargerUtilisateursAdministration();
     initialiserApercuImage();
     initialiserTheme();
+    initialiserServiceWorker();
 });
 
 /* =====================================================
@@ -1703,3 +1704,94 @@ if (destination) {
     await chargerNotifications();
 
 }
+// ENREGISTREMENT DU SERVICE WORKER
+async function initialiserServiceWorker() {
+
+    if (!("serviceWorker" in navigator)) {
+        console.warn("Service Worker non pris en charge.");
+        return;
+    }
+
+    try {
+        const registration = await navigator.serviceWorker.register(
+            "/service-worker.js"
+        );
+
+        console.log("Service Worker enregistré :", registration);
+
+    } catch (erreur) {
+        console.error("Erreur Service Worker :", erreur);
+    }
+}
+const VAPID_PUBLIC_KEY = "BMcoYYoi-iR0BMT9N9DWEDYQ1rcZCrirzC9atM8O4TmOQKcmY5I7MybbSGCUtGJhIumtG7P0JIulbRlkvZ-P0T0";
+
+function convertirCleVapid(base64String) {
+    const padding = "=".repeat((4 - base64String.length % 4) % 4);
+    const base64 = (base64String + padding)
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+    const rawData = window.atob(base64);
+
+    return Uint8Array.from(rawData, char => char.charCodeAt(0));
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const bouton = document.getElementById("activer-notifications");
+
+    if (!bouton) return;
+
+    bouton.addEventListener("click", async function () {
+        try {
+            if (!("PushManager" in window)) {
+                alert("Les notifications push ne sont pas prises en charge.");
+                return;
+            }
+
+            const { data: { user }, error } =
+                await supabase.auth.getUser();
+
+            if (error || !user) {
+                alert("Connecte-toi pour activer les notifications.");
+                return;
+            }
+
+            const permission = await Notification.requestPermission();
+
+            if (permission !== "granted") {
+                alert("Tu dois autoriser les notifications dans ton navigateur.");
+                return;
+            }
+
+            const registration =
+                await navigator.serviceWorker.ready;
+
+            const subscription =
+                await registration.pushManager.subscribe({
+                    userVisibleOnly: true,
+                    applicationServerKey: convertirCleVapid(VAPID_PUBLIC_KEY)
+                });
+
+            const donnees = subscription.toJSON();
+
+            const { error: insertionErreur } = await supabase
+                .from("push_subscriptions")
+                .upsert({
+                    user_id: user.id,
+                    endpoint: donnees.endpoint,
+                    p256dh: donnees.keys.p256dh,
+                    auth: donnees.keys.auth
+                }, {
+                    onConflict: "endpoint"
+                });
+
+            if (insertionErreur) throw insertionErreur;
+
+            alert("Notifications activées avec succès !");
+
+        } catch (erreur) {
+            console.error("Erreur activation notifications :", erreur);
+            alert("Une erreur est survenue. Consulte la console.");
+        }
+    });
+});
