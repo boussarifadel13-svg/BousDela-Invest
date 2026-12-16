@@ -1749,8 +1749,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             const { data: { user }, error } =
-                await supabase.auth.getUser();
-
+                await supabaseClient.auth.getUser();
             if (error || !user) {
                 alert("Connecte-toi pour activer les notifications.");
                 return;
@@ -1774,7 +1773,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const donnees = subscription.toJSON();
 
-            const { error: insertionErreur } = await supabase
+             
+            const { error: insertionErreur } = await supabaseClient
                 .from("push_subscriptions")
                 .upsert({
                     user_id: user.id,
