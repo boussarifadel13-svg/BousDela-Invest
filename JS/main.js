@@ -622,20 +622,48 @@ const nomAuteur = champAuteur ? champAuteur.value.trim() : "";
                 alert("Article modifié avec succès !");
 
             } else {
-                // CRÉER un nouvel article.
-                const { error } = await supabaseClient
-                    .from("articles")
-                    .insert({
-                        ...donneesArticle,
-                        status: "published",
-                        author_id: utilisateur.id,
-                        published_at: new Date().toISOString()
-                    });
+    // CRÉER un nouvel article.
+    const { data: nouvelArticle, error } = await supabaseClient
+        .from("articles")
+        .insert({
+            ...donneesArticle,
+            status: "published",
+            author_id: utilisateur.id,
+            published_at: new Date().toISOString()
+        })
+        .select("id, title, summary")
+        .single();
 
-                if (error) throw error;
+    if (error) throw error;
 
-                alert("Article et image enregistrés avec succès !");
-            }
+    // Envoyer la notification Push.
+    try {
+        const { data: resultatPush, error: erreurPush } =
+            await supabaseClient.functions.invoke(
+                "send-push-notification",
+                {
+                    body: {
+                        title: "BOUSDELA INVEST",
+                        body: nouvelArticle.title + " — " +
+                            (nouvelArticle.summary || "Découvrez notre nouvel article."),
+                        url: "/article.html?id=" +
+                            encodeURIComponent(nouvelArticle.id)
+                    }
+                }
+            );
+
+        if (erreurPush) {
+            console.error("Erreur notification Push :", erreurPush);
+        } else {
+            console.log("Résultat notification Push :", resultatPush);
+        }
+
+    } catch (erreurPush) {
+        console.error("Échec de l'envoi Push :", erreurPush);
+    }
+
+    alert("Article publié avec succès !");
+}
 
             // Réinitialiser le formulaire.
             formulaire.reset();
