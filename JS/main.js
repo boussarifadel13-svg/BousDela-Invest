@@ -716,14 +716,13 @@ function initialiserProfil() {
         avatar.src = donnees.photo;
     }
 
-    const boutons = profil.querySelectorAll(
-        ".profile-actions button"
-    );
+        const boutonModifier = profil.querySelector("#modifier-profil");
+const boutonPhoto = profil.querySelector("#changer-photo");
 
     // Modifier le profil.
-    if (boutons[0]) {
+    	if (boutonModifier)  {
 
-        boutons[0].addEventListener("click", function () {
+       boutonModifier.addEventListener("click", function () {
 
             const nouveauNom = prompt(
                 "Entrez votre nom complet :",
@@ -766,60 +765,51 @@ function initialiserProfil() {
 
     }
 
-    // Changer la photo.
-    if (boutons[1]) {
+   // Changer la photo.
+if (boutonPhoto) {
 
-        const champPhoto = document.createElement("input");
+    const champPhoto = document.createElement("input");
 
-        champPhoto.type = "file";
-        champPhoto.accept = "image/*";
-        champPhoto.hidden = true;
+    champPhoto.type = "file";
+    champPhoto.accept = "image/*";
+    champPhoto.hidden = true;
 
-        profil.appendChild(champPhoto);
+    profil.appendChild(champPhoto);
 
-        boutons[1].addEventListener("click", function () {
-            champPhoto.click();
-        });
+    boutonPhoto.addEventListener("click", function () {
+        champPhoto.click();
+    });
 
-        champPhoto.addEventListener("change", function () {
+    champPhoto.addEventListener("change", function () {
 
-            const fichier = champPhoto.files[0];
+        const fichier = champPhoto.files[0];
 
-            if (!fichier) return;
+        if (!fichier) return;
 
-            if (!fichier.type.startsWith("image/")) {
+        if (!fichier.type.startsWith("image/")) {
+            alert("Veuillez sélectionner une image.");
+            return;
+        }
 
-                alert("Veuillez sélectionner une image.");
+        const lecteur = new FileReader();
 
-                return;
+        lecteur.addEventListener("load", function () {
 
+            donnees.photo = lecteur.result;
+
+            if (enregistrerStockage(STORAGE_KEYS.profile, donnees)) {
+                location.reload();
             }
 
-            const lecteur = new FileReader();
-
-            lecteur.addEventListener("load", function () {
-
-                donnees.photo = lecteur.result;
-
-                if (
-                    enregistrerStockage(
-                        STORAGE_KEYS.profile,
-                        donnees
-                    )
-                ) {
-                    location.reload();
-                }
-
-            });
-
-            lecteur.readAsDataURL(fichier);
-
         });
 
-    }
+        lecteur.readAsDataURL(fichier);
+
+    });
 
 }
 
+}
 
 /* =====================================================
    10. AUTHENTIFICATION GOOGLE AVEC SUPABASE
