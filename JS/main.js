@@ -1805,7 +1805,12 @@ document.addEventListener("DOMContentLoaded", function () {
             alert("Notifications activées avec succès !");
 
         } catch (erreur) {
+           
             console.error("Erreur activation notifications :", erreur);
+console.error("Message :", erreur.message);
+console.error("Code :", erreur.code);
+console.error("Détails :", erreur.details);
+console.error("Cause :", erreur.cause);
             alert("Une erreur est survenue. Consulte la console.");
         }
     });
