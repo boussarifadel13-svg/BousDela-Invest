@@ -1713,7 +1713,8 @@ async function initialiserServiceWorker() {
         console.error("Erreur Service Worker :", erreur);
     }
 }
-const VAPID_PUBLIC_KEY = "BMcoYYoi-iR0BMT9N9DWEDYQ1rcZCrirzC9atM8O4TmOQKcmY5I7MybbSGCUtGJhIumtG7P0JIulbRlkvZ-P0T0";
+const VAPID_PUBLIC_KEY = "BDQigfqWzmcIFIyAV0-WPeVDihGa5KB3V4d9XKxNe2bOMn_CVu3Vn2SZmlH2q09xmwMkDoNiuyM05s-D4yitugE";
+
 
 function convertirCleVapid(base64String) {
     const padding = "=".repeat((4 - base64String.length % 4) % 4);
@@ -1764,18 +1765,14 @@ document.addEventListener("DOMContentLoaded", function () {
             const donnees = subscription.toJSON();
 
              
-            const { error: insertionErreur } = await supabaseClient
-                .from("push_subscriptions")
-                .upsert({
-                    user_id: user.id,
-                    endpoint: donnees.endpoint,
-                    p256dh: donnees.keys.p256dh,
-                    auth: donnees.keys.auth
-                }, {
-                    onConflict: "endpoint"
-                });
+         const { error: insertionErreur } = await supabaseClient
+    .rpc("save_push_subscription", {
+        p_endpoint: donnees.endpoint,
+        p_p256dh: donnees.keys.p256dh,
+        p_auth: donnees.keys.auth
+                             });
 
-            if (insertionErreur) throw insertionErreur;
+         if (insertionErreur) throw insertionErreur;   
 
             alert("Notifications activées avec succès !");
 
